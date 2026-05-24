@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Limitless Feelings For You</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="topbar">
+  <h1>💖 My Limitless Feelings For You</h1>
+
+  <input id="search" placeholder="Search love messages..." />
+  
+  <input id="jump" placeholder="Jump to number (e.g. 120)" />
+</div>
+
+<div class="stats">
+  <span id="count">0</span> Love Messages 💌
+</div>
+
+<div id="grid" class="grid"></div>
+
+<script src="reasons.js"></script>
+<script src="script.js"></script>
+<!-- AUDIO -->
+<audio id="bgMusic"></audio>
+
+<script>
+const songs = [
+  "music1.mp3",
+  "music2.mp3"
+];
+
+let currentSong = 0;
+
+const music = document.getElementById("bgMusic");
+
+/* LOAD FIRST SONG */
+music.src = songs[currentSong];
+music.volume = 0.5;
+
+/* START MUSIC */
+document.body.addEventListener("click", () => {
+  music.play();
+}, { once: true });
+
+/* WHEN SONG ENDS */
+music.addEventListener("ended", () => {
+
+  currentSong++;
+
+  /* RESTART PLAYLIST */
+  if (currentSong >= songs.length) {
+    currentSong = 0;
+  }
+
+  music.src = songs[currentSong];
+
+  music.play();
+
+});
+</script>
+</body>
+</html>

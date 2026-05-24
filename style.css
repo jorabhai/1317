@@ -1,0 +1,97 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: radial-gradient(circle at top, #1a001f, #000);
+  color: white;
+}
+
+/* TOP BAR */
+.topbar {
+  position: sticky;
+  top: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  padding: 10px;
+  text-align: center;
+  z-index: 10;
+}
+
+.topbar h1 {
+  margin: 5px 0;
+  font-size: 18px;
+  color: #ffb6d9;
+}
+
+.topbar input {
+  width: 90%;
+  margin: 5px 0;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+/* STATS */
+.stats {
+  text-align: center;
+  padding: 5px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* PINTEREST GRID */
+.grid {
+  column-count: 2;
+  column-gap: 10px;
+  padding: 10px;
+}
+
+/* CARD */
+.card {
+  break-inside: avoid;
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 14px;
+
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,182,217,0.2);
+
+  backdrop-filter: blur(10px);
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  transition: 0.2s;
+  position: relative;
+}
+
+/* FAVORITE HEART */
+.heart {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0.5;
+}
+
+.card.fav .heart {
+  opacity: 1;
+}
+.card {
+  transition: all 0.4s ease;
+}
+
+.card.highlight {
+  animation: pulseGlow 1.2s ease-in-out 5;
+  transform: scale(1.06);
+  background: rgba(255, 105, 180, 0.25);
+  box-shadow: 0 0 30px hotpink;
+  border: 1px solid hotpink;
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 10px hotpink; }
+  50% { box-shadow: 0 0 35px hotpink; }
+  100% { box-shadow: 0 0 10px hotpink; }
+}
